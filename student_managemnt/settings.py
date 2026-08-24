@@ -25,9 +25,11 @@ SECRET_KEY = 'django-insecure-ljq#&_kau$72(2^^_8ft%k&!u*=!a0cqxw^ze#*u8v_)6s713&
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
-
+ALLOWED_HOSTS = [
+    'student-management-system-3ldh.onrender.com',
+    'localhost',
+    '127.0.0.1',
+]
 # Application definition
 
 INSTALLED_APPS = [
