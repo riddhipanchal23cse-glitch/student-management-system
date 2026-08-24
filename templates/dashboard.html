@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Welcome, {{ request.user.username }} </h2>
+<div class="dashboard-container">
+    <div class="dashboard-card">
+        <h3>Total Students</h3>
+        <h1>{{ total_students }}</h1>
+    </div>
+    <div class="dashboard-card">
+        <h3>Add Student</h3>
+        <a href="{% url 'add_student' %}" class="btn-card">
+            Add New Student
+        </a>
+    </div>
+    <div class="dashboard-card">
+        <h3>Total Notices</h3>
+        <h1>{{ total_blogs }}</h1>
+    </div>
+    <div class="dashboard-card">
+        <h3>Notice Board</h3>
+        <a href="{% url 'blog' %}" class="btn-card">
+            Manage Notices
+        </a>
+    </div>
+    <div class="dashboard-card">
+        <h3>Student Management</h3>
+        <a href="{% url 'student_list' %}" class="btn-card">
+            Open
+        </a>
+    </div>
+</div>
+<br>
+<h2>Recent Students</h2>
+<table class="student-table">
+    <tr>
+        <th>Name</th>
+        <th>Course</th>
+        </tr>
+    {% for student in recent_students %}
+    <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.course }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">
+            No Students Added Yet
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<h2>Recent Notices</h2>
+<table class="student-table">
+    <tr>
+        <th>Title</th>
+        <th>Likes</th>
+        <th>Comments</th>
+    </tr>
+    {% for blog in recent_blogs %}
+    <tr>
+        <td>{{ blog.title }}</td>
+        <td>{{ blog.likes.count }}</td>
+        <td>{{ blog.comments.count }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">No Notices Yet</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

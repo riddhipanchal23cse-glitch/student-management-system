@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Profile</h2>
+<p><b>Username:</b> {{ request.user.username }}</p>
+<p><b>Email:</b> {{ request.user.email }}</p>
+<p><b>Role:</b> {{ role }}</p>
+{% if student %}
+<p><b>My Teacher:</b> {{ student.teacher.username }}</p>
+<p><b>Course:</b> {{ student.course }}</p>
+<p><b>Phone:</b> {{ student.phone }}</p>
+{% endif %}
+{% endblock %}

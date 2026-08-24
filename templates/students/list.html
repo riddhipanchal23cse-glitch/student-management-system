@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Student Management</h2>
+<div class="top-actions">
+    <form method="GET">
+        <input type="text" name="search" placeholder="Search Student..."  value="{{ search }}">
+        <select name="course">
+            <option value="">All Courses</option>
+            {% for c in courses %}
+            <option value="{{ c }}"
+                {% if selected_course == c %}
+                selected
+                {% endif %}>
+                {{ c }}
+            </option>
+            {% endfor %}
+        </select>
+        <select name="gender">
+            <option value="">All Gender</option>
+            <option value="Male"{% if selected_gender == "Male" %}selected {% endif %}>Male </option>
+            <option value="Female" {% if selected_gender == "Female" %} selected {% endif %}> Female</option>
+            <option value="Other"{% if selected_gender == "Other" %}selected{% endif %}>Other </option>
+        </select>
+        <button type="submit"> Search </button>
+    </form>
+    <a href="{% url 'add_student' %}" class="add-btn"> + Add Student </a>
+</div>
+<br>
+<h3>Total Students : {{ total_students }}</h3>
+<table class="student-table">
+    <tr>
+        <th>No</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Course</th>
+        <th>Gender</th>
+        <th>Action</th>
+    </tr>
+    {% for student in students %}
+    <tr>
+        <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.email }}</td>
+        <td>{{ student.phone }}</td>
+        <td>{{ student.course }}</td>
+        <td>{{ student.gender }}</td>
+        <td>
+            <a href="{% url 'update_student' student.id %}">Edit </a>
+            |
+            <a href="{% url 'delete_student' student.id %}">Delete  </a>
+            <a href="{% url 'contact_list' student.id %}" class="btn btn-info"> Contact Book</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7">  No Students Found </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% include "partials/pagination.html" %}
+
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}   
+{% block content %}
+<div class="page-header">
+    <h2>Contact Book - {{ student.name }}</h2>
+</div>
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <h3>Total Contacts : {{ contacts|length }}</h3>
+ <a href="{% url 'add_contact' student.id %}" class="btn btn-success">+ Add Contact  </a>
+</div>
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Contact Name</th>
+                <th>Relationship</th>
+                <th>Phone</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for contact in contacts %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ contact.name }}</td>
+            <td>{{ contact.relationship }}</td>
+            <td>{{ contact.phone }}</td>
+            <td>
+                <a href="{% url 'edit_contact' contact.id %}" class="btn btn-primary">Edit</a>
+                <a href="{% url 'delete_contact' contact.id %}" class="btn btn-danger">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" style="text-align:center;">No Contacts Found</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+<div style="margin-top:20px;">
+    <a href="{% url 'all_contacts' %}" class="btn btn-secondary"> ← Back to Students</a>
+</div>
+{% endblock %}

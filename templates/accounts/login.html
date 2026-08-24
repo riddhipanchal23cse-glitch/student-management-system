@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<div class="container">
+<h1>Teacher / Student Login</h1>
+<p> <a href="{% url 'forgot_password' %}" style ="color: white ;">  Forgot Password?</a></p>
+<form method="POST">
+{% csrf_token %}
+<label>Username</label>
+<input type="text" name="username" required>
+<label>Password</label>
+<input type="password" name="password" required>
+<br><br>
+<button type="submit"> Login </button>
+</form>
+{% if messages %}
+{% for message in messages %}
+<p style="color:red">
+{{ message }}
+</p>
+{% endfor %}
+{% endif %}
+<hr>
+<p style="color:white">Are you an administrator?</p>
+<p><a href="{% url 'admin_login' %}" style="color:white; font-weight:600;">Admin Login &rarr;</a></p>
+</div>
+</body>
+</html>

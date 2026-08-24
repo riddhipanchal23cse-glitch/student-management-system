@@ -1,0 +1,41 @@
+{% extends 'adminpanel/admin_base.html' %}
+
+{% block content %}
+
+<div class="page-header">
+    <h2>Teacher Details</h2>
+</div>
+
+<div class="info-card">
+    <p><b>Teacher :</b> {{ teacher.username }}</p>
+    <p><b>Email :</b> {{ teacher.email }}</p>
+</div>
+
+<div class="page-header">
+    <h3>Students Enrolled Under This Teacher</h3>
+</div>
+
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Student Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td data-label="Student Name">{{ student.name }}</td>
+                <td data-label="Student Email">{{ student.email }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="2">No students under this teacher.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<a class="view-btn" href="{% url 'admin_dashboard' %}">&larr; Back to Teachers</a>
+
+{% endblock %}

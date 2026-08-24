@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="{% static 'js/blog.js' %}"></script>
+    {% block extra_css %}{% endblock %}
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="sidebar">
+    <div class="logo">
+        <h2>SMS</h2>
+        <p>Student Portal</p>
+    </div>
+    <ul>
+        {% if request.user.profile.role == "student" %}
+        <li><a href="{% url 'student_dashboard' %}"> My Dashboard </a></li>
+        <li><a href="{% url 'blog' %}"> Notices</a></li>
+        <li><a href="{% url 'profile' %}"> Profile</a></li>
+        <li><a href="{% url 'logout' %}"> Logout</a></li>
+        {% else %}
+        <li><a href="{% url 'dashboard' %}">  Dashboard </a></li>
+        <li><a href="{% url 'student_list' %}"> Student Management</a></li>
+        <li><a href="{% url 'all_contacts' %}"> Contact Book</a></li>
+        <li> <a href="{% url 'profile' %}"> Profile</a></li>
+        <li><a href="{% url 'blog' %}"> Blog</a></li>
+        <li><a href="{% url 'logout' %}"> Logout</a></li>
+        {% endif %}
+    </ul>
+</div>
+<div class="main-content">
+    <div class="topbar">
+        <h2>Student Management System</h2>
+        <div class="user"> Welcome,
+            <strong>{{ request.user.username }}</strong>
+        </div>
+    </div>
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+</div>
+</body>
+</html>

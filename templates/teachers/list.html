@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teachers List</title>
+</head>
+<body>
+<h2>Registered Teachers</h2>
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Total Students</th>
+    </tr>
+    {% for teacher in teachers %}
+    <tr>
+        <td>{{ teacher.id }}</td>
+        <td>{{ teacher.username }}</td>
+        <td>{{ teacher.email }}</td>
+        <td>{{ teacher.students.count }}</td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>

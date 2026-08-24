@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Create New Notice</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Post Notice</button>
+</form>
+
+<br>
+<a href="{% url 'blog' %}">View All Notices</a>
+
+{% endblock %}

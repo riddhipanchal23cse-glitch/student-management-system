@@ -1,0 +1,161 @@
+/* Simple styles for the custom admin panel and the blog / notice page */
+
+.muted-text{
+    color:#6b7280;
+    font-size:14px;
+}
+.info-card{
+    background:#ffffff;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:25px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.06);
+}
+.info-card p{
+    margin:6px 0;
+    font-size:16px;
+}
+.view-btn{
+    display:inline-block;
+    padding:8px 16px;
+    background:#2563eb;
+    color:#fff;
+    text-decoration:none;
+    border-radius:8px;
+    font-size:14px;
+}
+.view-btn:hover{
+    background:#1d4ed8;
+}
+.table-container{
+    overflow-x:auto;
+}
+
+/* ---------------- Blog / Notice page ---------------- */
+.blog-header{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:25px;
+}
+.blog-header h2{
+    color:#1e3a8a;
+    font-size:30px;
+    font-weight:700;
+}
+.blog-card{
+    background:#ffffff;
+    border:1px solid #e5e7eb;
+    border-radius:14px;
+    padding:24px;
+    margin-bottom:24px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.07);
+}
+.blog-card h3{
+    font-size:22px;
+    font-weight:700;
+    color:#111827;
+    margin-bottom:10px;
+}
+.blog-content{
+    font-size:16px;
+    line-height:1.7;
+    color:#374151;
+    margin-bottom:14px;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+}
+.blog-meta{
+    font-size:13px;
+    color:#6b7280;
+    margin-bottom:14px;
+}
+.like-btn{
+    background:#eff6ff;
+    color:#1d4ed8;
+    border:1px solid #bfdbfe;
+    padding:8px 16px;
+    border-radius:20px;
+    font-size:14px;
+    cursor:pointer;
+}
+.like-btn:hover{
+    background:#dbeafe;
+}
+.comment-title{
+    margin:18px 0 10px;
+    font-size:16px;
+    font-weight:600;
+    color:#1e3a8a;
+    border-top:1px solid #e5e7eb;
+    padding-top:14px;
+}
+.comment-list p{
+    background:#f8fafc;
+    border:1px solid #eef2f7;
+    border-radius:10px;
+    padding:10px 14px;
+    margin-bottom:10px;
+    font-size:14px;
+    line-height:1.5;
+    color:#374151;
+    word-wrap:break-word;
+}
+.comment-list p small{
+    color:#9ca3af;
+}
+.comment-form{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:12px;
+}
+.comment-form input[type=text]{
+    flex:1;
+    min-width:200px;
+    padding:12px 14px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:14px;
+}
+.comment-form button{
+    padding:12px 22px;
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    font-size:14px;
+    cursor:pointer;
+}
+.comment-form button:hover{
+    background:#1d4ed8;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 768px){
+    .blog-card{ padding:16px; }
+    .blog-header h2{ font-size:24px; }
+    .table thead{ display:none; }
+    .table, .table tbody, .table tr, .table td{ display:block; width:100%; }
+    .table tr{
+        border:1px solid #e5e7eb;
+        border-radius:10px;
+        margin-bottom:12px;
+        padding:6px;
+    }
+    .table td{
+        border:none;
+        padding:8px 10px;
+        text-align:left;
+    }
+    .table td:before{
+        content:attr(data-label);
+        display:block;
+        font-size:12px;
+        color:#6b7280;
+        font-weight:600;
+    }
+}

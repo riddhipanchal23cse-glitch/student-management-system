@@ -1,0 +1,35 @@
+{% extends 'adminpanel/admin_base.html' %}
+
+{% block content %}
+
+<div class="page-header">
+    <h2>Admin Dashboard</h2>
+    <p class="muted-text">All registered teachers ({{ total_teachers }})</p>
+</div>
+
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Teacher Name</th>
+                <th>Teacher Email</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for teacher in teachers %}
+            <tr>
+                <td data-label="Teacher Name">{{ teacher.username }}</td>
+                <td data-label="Teacher Email">{{ teacher.email }}</td>
+                <td data-label="Action">
+                    <a class="view-btn" href="{% url 'admin_teacher_students' teacher.id %}">View Students</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3">No teachers found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

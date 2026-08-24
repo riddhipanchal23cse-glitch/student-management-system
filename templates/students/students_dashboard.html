@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Welcome {{ student.name }}</h2>
+
+<div class="dashboard-container">
+    <div class="dashboard-card">
+        <h3>My Teacher</h3>
+        <h4>{{ student.teacher.username }}</h4>
+    </div>
+    <div class="dashboard-card">
+        <h3>Course</h3>
+        <h4>{{ student.course }}</h4>
+    </div>
+    <div class="dashboard-card">
+        <h3>Email</h3>
+        <h4>{{ student.email }}</h4>
+    </div>
+</div>
+
+<p><b>Phone :</b> {{ student.phone }}</p>
+<p><b>Gender :</b> {{ student.gender }}</p>
+
+<hr>
+
+<h3>Notices from my Teacher</h3>
+
+{# one csrf token on the page, jQuery AJAX reads it #}
+<form style="display:none;">{% csrf_token %}</form>
+
+{% for blog in blogs %}
+<div class="card" style="padding:15px;margin-bottom:20px;border:1px solid #ddd;border-radius:8px;">
+
+    <h4>{{ blog.title }}</h4>
+    <p>{{ blog.content }}</p>
+    <small>{{ blog.created_at }}</small>
+
+    <br><br>
+
+    <button class="like-btn" data-blog-id="{{ blog.id }}">
+        {% if blog.id in liked_ids %}
+            👍 Liked ({{ blog.likes.count }})
+        {% else %}
+            👍 Like ({{ blog.likes.count }})
+        {% endif %}
+    </button>
+
+    <h4>Comments</h4>
+
+    <div id="comment-list-{{ blog.id }}">
+        {% for comment in blog.comments.all %}
+        <p><b>{{ comment.user.username }}</b> : {{ comment.comment }}
+            <small>({{ comment.created_at }})</small></p>
+        {% empty %}
+        <p>No Comments Yet</p>
+        {% endfor %}
+    </div>
+
+    <form class="comment-form" data-blog-id="{{ blog.id }}" method="POST"
+          action="{% url 'add_comment' blog.id %}">
+        {% csrf_token %}
+        <input type="text" name="comment" placeholder="Write a comment">
+        <button type="submit">Comment</button>
+    </form>
+
+</div>
+{% empty %}
+<p>No notices available.</p>
+{% endfor %}
+
+{% include "partials/pagination.html" %}
+
+{% endblock %}

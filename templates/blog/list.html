@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin_panel.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="blog-header">
+    <h2>Notices / Blogs</h2>
+    {% if is_teacher %}
+    <a href="{% url 'create_blog' %}" class="add-btn">+ Create New Notice</a>
+    {% endif %}
+</div>
+
+{# one csrf token on the page, jQuery AJAX reads it #}
+<form style="display:none;">{% csrf_token %}</form>
+
+{% for blog in blogs %}
+<div class="blog-card">
+
+    <h3>{{ blog.title }}</h3>
+    <p class="blog-content">{{ blog.content }}</p>
+    <p class="blog-meta">Posted by : <b>{{ blog.user.username }}</b> | {{ blog.created_at }}</p>
+
+    {# LIKE BUTTON : handled by jQuery AJAX #}
+    <button class="like-btn" data-blog-id="{{ blog.id }}">
+        {% if blog.id in liked_ids %}
+            👍 Liked ({{ blog.likes.count }})
+        {% else %}
+            👍 Like ({{ blog.likes.count }})
+        {% endif %}
+    </button>
+
+    <h4 class="comment-title">Comments</h4>
+
+    <div class="comment-list" id="comment-list-{{ blog.id }}">
+        {% for comment in blog.comments.all %}
+        <p><b>{{ comment.user.username }}</b> : {{ comment.comment }}
+            <small>({{ comment.created_at }})</small></p>
+        {% empty %}
+        <p>No Comments Yet</p>
+        {% endfor %}
+    </div>
+
+    {# COMMENT FORM : submitted by jQuery AJAX #}
+    <form class="comment-form" data-blog-id="{{ blog.id }}" method="POST"
+          action="{% url 'add_comment' blog.id %}">
+        {% csrf_token %}
+        <input type="text" name="comment" placeholder="Write a comment...">
+        <button type="submit">Comment</button>
+    </form>
+
+</div>
+{% empty %}
+<div class="blog-card"><h3>No Notices Available</h3></div>
+{% endfor %}
+
+{% include "partials/pagination.html" %}
+
+{% endblock %}
